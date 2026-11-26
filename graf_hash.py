@@ -39,7 +39,7 @@ class GrafHash:
             self._num_edges -= 1
 
     def remove_vertex(self, x) -> None:
-        if x not in self._adj:
+        if x in self._adj:
             res = self._adj[x]
             for v in list(res.keys()):
                 del self._adj[v][x]
@@ -76,18 +76,10 @@ if __name__ == "__main__":
     g = GrafHash(["Sants Est.", "Pl. Sants", "Hostafr."],
                  [["Sants Est.", "Pl. Sants"], ["Pl. Sants", "Hostafr."]],
                  [1585, 511])
-    print(g.has_edge("Pl. Sants", "Sants Est."))  
-    print(g.weight("Sants Est.", "Pl. Sants"))     
+    print(g.has_edge("Pl. Sants", "Sants Est."))
+    print(g.weight("Sants Est.", "Pl. Sants"))  
     print(g.degree("Pl. Sants"))                 
 
-    g.insert_vertex("Esp.")
-    g.insert_edge("Hostafr.", "Esp.")      
-    print(g.weight("Esp.", "Hostafr."))          
-    print(g.num_edges())                         
-    print(sorted(g.edges("Hostafr.")))            
-
     g.remove_vertex("Pl. Sants")
-    print(g.has_edge("Sants Est.", "Pl. Sants"))   
-    print(g.num_edges())                         
-    print(g.degree("Sants Est."))                  
-    print(sorted(g.vertices()))                    
+    print(g.has_edge("Sants Est.", "Pl. Sants")) 
+    print(g.num_edges())                           
